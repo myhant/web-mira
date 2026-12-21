@@ -1,0 +1,418 @@
+
+/* =================================
+   MIRABELLE - Y2K PIXEL TICKER
+   CYBER ANGEL EDITION
+================================= */
+
+/* =================================
+   MAIN TICKER FRAME
+================================= */
+
+.ticker,
+.ticker * {
+    font-family: 'MiraFont', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.ticker {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    height: 66px;
+    margin: 25px auto;
+    padding: 10px 15px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: #291744;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 155, 217, .2) 1.5px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle,
+            rgba(140, 245, 255, .2) 1px,
+            transparent 2px
+        ),
+        linear-gradient(
+            90deg,
+            transparent 49.8%,
+            rgba(130, 100, 255, .04) 50%,
+            transparent 50.2%
+        );
+
+    background-size:
+        30px 30px,
+        42px 42px,
+        60px 60px;
+
+    border: 3px solid #ff8ce5;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 0 3px #fff,
+        0 0 8px #ff64d5,
+        0 0 20px #ff64d5,
+        0 0 35px rgba(117, 85, 255, .55),
+        inset 0 0 20px rgba(105, 65, 180, .2);
+
+    animation: ticker-frame 3s ease-in-out infinite;
+}
+
+/* =================================
+   NEON INNER FRAME
+================================= */
+
+.ticker::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+
+    border: 3px solid #ff70dc;
+    border-radius: 3px;
+
+    box-shadow:
+        0 0 6px #ff70dc,
+        0 0 15px #ff70dc,
+        0 0 25px rgba(255, 112, 220, .5),
+        inset 0 0 10px rgba(255, 112, 220, .2);
+
+    pointer-events: none;
+    z-index: 3;
+
+    animation: ticker-border 2s ease-in-out infinite alternate;
+}
+
+/* =================================
+   CRT SCANLINES
+================================= */
+
+.ticker::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(160, 130, 255, .055) 4px,
+        transparent 5px
+    );
+
+    opacity: .6;
+    animation: ticker-scan 8s linear infinite;
+}
+
+/* =================================
+   RUNNING TRACK
+================================= */
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    animation: tickerMove 35s linear infinite;
+}
+
+/* =================================
+   TICKER CONTENT
+================================= */
+
+.ticker-content {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: 35px;
+    padding-right: 35px;
+
+    white-space: nowrap;
+}
+
+/* =================================
+   CYBER RAINBOW TEXT
+================================= */
+
+.ticker-content span {
+    position: relative;
+
+    font-family: 'MiraFont', sans-serif !important;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    background: linear-gradient(
+        90deg,
+        #fff36b,
+        #ff9bd9,
+        #8cf5ff,
+        #c9a0ff,
+        #fff36b
+    );
+
+    background-size: 300% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 5px rgba(255, 128, 208, .6));
+
+    animation:
+        mira-rainbow 4s linear infinite,
+        cyber-text 3s infinite,
+        ticker-electric 3s infinite;
+}
+
+/* =================================
+   SPARKLE ICONS
+================================= */
+
+.ticker-content i {
+    display: inline-block;
+
+    font-family:
+        "Segoe UI Emoji",
+        "Apple Color Emoji",
+        sans-serif !important;
+
+    font-style: normal;
+    font-size: 20px;
+
+    color: #fff36b;
+
+    text-shadow:
+        0 0 5px #fff36b,
+        0 0 12px #ff80d0,
+        0 0 20px #ff80d0;
+
+    animation: tickerSparkle 1.2s steps(2) infinite;
+}
+
+/* =================================
+   PIXEL DECORATIONS
+================================= */
+
+.ticker-track::before {
+    content: "▪ ▫ ▪";
+
+    position: absolute;
+    left: 0;
+    top: -18px;
+
+    color: #ff9bd9;
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    pointer-events: none;
+}
+
+/* =================================
+   RUNNING ANIMATION
+================================= */
+
+@keyframes tickerMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =================================
+   RAINBOW TEXT
+================================= */
+
+@keyframes mira-rainbow {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+/* =================================
+   CYBER GLITCH
+================================= */
+
+@keyframes ticker-electric {
+    0%, 88%, 100% {
+        transform: translate(0, 0) skewX(0);
+        filter: brightness(1);
+    }
+
+    89% {
+        transform: translate(-2px, 1px) skewX(-3deg);
+        filter: brightness(1.8);
+    }
+
+    90% {
+        transform: translate(2px, -1px) skewX(3deg);
+        filter: brightness(2);
+    }
+
+    91% {
+        transform: translate(-1px, 0) skewX(-2deg);
+    }
+
+    93% {
+        transform: translate(0, 0);
+        filter: brightness(1);
+    }
+}
+
+/* =================================
+   CYBER TEXT BLINK
+================================= */
+
+@keyframes cyber-text {
+    0%, 94%, 100% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: .7;
+        filter: brightness(1.8) drop-shadow(2px 0 #8cf5ff);
+    }
+
+    97% {
+        opacity: 1;
+        filter: brightness(.8) drop-shadow(-2px 0 #ff80d0);
+    }
+}
+
+/* =================================
+   SPARKLE
+================================= */
+
+@keyframes tickerSparkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .4;
+        transform: scale(.8);
+    }
+}
+
+/* =================================
+   FRAME ANIMATION
+================================= */
+
+@keyframes ticker-frame {
+    0%, 100% {
+        box-shadow:
+            0 0 0 3px white,
+            0 0 10px #ff64d5,
+            0 0 25px rgba(117, 85, 255, .4);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 3px white,
+            0 0 15px #8cf5ff,
+            0 0 35px #a66cff;
+    }
+}
+
+@keyframes ticker-border {
+    from {
+        opacity: .75;
+        filter: brightness(.9);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+/* =================================
+   SCANLINES
+================================= */
+
+@keyframes ticker-scan {
+    from {
+        background-position-y: 0;
+    }
+
+    to {
+        background-position-y: 100px;
+    }
+}
+
+/* =================================
+   HOVER
+================================= */
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .ticker {
+        height: 52px;
+        margin: 18px auto;
+        padding: 8px 10px;
+    }
+
+    .ticker::before {
+        inset: 6px;
+        border-width: 2px;
+    }
+
+    .ticker-content {
+        gap: 20px;
+        padding-right: 20px;
+    }
+
+    .ticker-content span {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .ticker-content i {
+        font-size: 16px;
+    }
+}
+
+/* =================================
+   REDUCE MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker,
+    .ticker *,
+    .ticker::before,
+    .ticker::after {
+        animation: none !important;
+    }
+}

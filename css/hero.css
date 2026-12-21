@@ -1,0 +1,705 @@
+
+/* =====================================
+   HERO - MIRABELLE NEON Y2K
+===================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    width: calc(100% - 24px);
+    min-height: 620px;
+    margin: 28px auto;
+    padding: 65px 6%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 40px;
+
+    background: #29163f;
+    border: 3px solid #fff;
+    border-radius: 24px;
+    outline: 2px solid #e98bd5;
+    outline-offset: -12px;
+
+    box-shadow:
+        0 0 12px #f35acb,
+        0 0 28px rgba(243, 90, 203, 0.45),
+        inset 0 0 25px rgba(180, 100, 255, 0.12);
+
+    overflow: hidden;
+}
+
+/* Neon inner frame */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    z-index: -1;
+    pointer-events: none;
+
+    border: 2px solid #ff75d8;
+    box-shadow:
+        0 0 8px #ff75d8,
+        inset 0 0 8px rgba(255, 117, 216, 0.25);
+
+    opacity: 0.8;
+}
+
+/* Pixel star background */
+.hero::after {
+    content: "✦  ✧  ⋆  ✦  ⋆  ✧";
+    position: absolute;
+    top: 35px;
+    right: 7%;
+    z-index: -1;
+
+    color: #f8df78;
+    font-size: 25px;
+    letter-spacing: 12px;
+    opacity: 0.5;
+}
+
+/* =====================================
+   HERO TEXT
+===================================== */
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-copy .eyebrow {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 9px 15px;
+
+    color: #75eaff;
+    background: #3b2055;
+    border: 2px dashed #ff75d8;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    text-shadow: 0 0 8px #75eaff;
+    box-shadow: 3px 3px 0 #a94c9d;
+    transform: rotate(-2deg);
+}
+
+.hero-copy h1 {
+    margin: 0 0 25px;
+
+    color: #fff0a8;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    text-shadow:
+        2px 2px 0 #a34c9d,
+        0 0 12px rgba(255, 222, 120, 0.25);
+}
+
+.hero-copy h1 em {
+    color: #ff70c9;
+    font-style: normal;
+
+    text-shadow:
+        2px 2px 0 #8b3d9e,
+        0 0 12px rgba(255, 112, 201, 0.6);
+}
+
+.hero-copy p {
+    max-width: 550px;
+    margin: 0 0 28px;
+
+    color: #e8d9f4;
+    font-size: 16px;
+    line-height: 1.9;
+    font-weight: 600;
+}
+
+/* Neon button */
+.hero-copy .primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    padding: 15px 24px;
+
+    color: #29163f;
+    background: #ff70c9;
+    border: 2px solid #fff;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+
+    box-shadow:
+        4px 4px 0 #9b4baf,
+        0 0 15px rgba(255, 112, 201, 0.5);
+
+    transition: 0.2s ease;
+}
+
+.hero-copy .primary span {
+    font-size: 20px;
+}
+
+.hero-copy .primary:hover {
+    color: #29163f;
+    background: #fff0a8;
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #9b4baf;
+}
+
+.hero-note {
+    display: block;
+    margin-top: 32px;
+
+    color: #75eaff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 8px rgba(117, 234, 255, 0.5);
+}
+
+/* =====================================
+   HERO ART
+===================================== */
+
+.hero-art {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    aspect-ratio: 1 / 1;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pink neon circle */
+.hero-art .sun {
+    position: absolute;
+    width: 88%;
+    aspect-ratio: 1;
+
+    background: #e94db2;
+    border: 3px solid #fff0a8;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 8px rgba(255, 112, 201, 0.2),
+        0 0 25px #ff70c9,
+        12px 12px 0 #7654b7;
+}
+
+/* Photo frame */
+.hero-photo {
+    position: relative;
+    z-index: 1;
+
+    width: 76%;
+    height: 76%;
+    padding: 12px;
+
+    background: #fff;
+    border: 4px solid #75eaff;
+    border-radius: 45% 45% 40% 42%;
+
+    box-shadow:
+        0 0 12px #75eaff,
+        7px 7px 0 #9c55b5;
+
+    transform: rotate(-5deg);
+    overflow: hidden;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* Stickers */
+.hero-art .sticker {
+    position: absolute;
+    z-index: 3;
+
+    display: inline-block;
+    padding: 12px 15px;
+
+    color: #fff0a8;
+    background: #382052;
+    border: 2px dashed #75eaff;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.3;
+    text-transform: uppercase;
+
+    box-shadow:
+        3px 3px 0 #e65bb5,
+        0 0 10px rgba(117, 234, 255, 0.25);
+}
+
+.hero-art .s1 {
+    top: 17%;
+    left: -3%;
+    transform: rotate(-9deg);
+}
+
+.hero-art .s2 {
+    right: -3%;
+    bottom: 16%;
+    color: #75eaff;
+    border-color: #ff75d8;
+    transform: rotate(7deg);
+}
+
+/* Sparkles */
+.hero-art .sparkle {
+    position: absolute;
+    z-index: 2;
+
+    color: #fff0a8;
+    font-size: 40px;
+    text-shadow: 0 0 12px #ff75d8;
+}
+
+.hero-art .sp1 {
+    top: 5%;
+    right: 13%;
+    color: #ff75d8;
+}
+
+.hero-art .sp2 {
+    bottom: 7%;
+    left: 5%;
+    color: #75eaff;
+    font-size: 32px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+    .hero {
+        min-height: auto;
+        padding: 65px 6%;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+        gap: 25px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(34px, 5vw, 48px);
+    }
+
+    .hero-copy p {
+        font-size: 14px;
+    }
+
+    .hero-art .sticker {
+        font-size: 11px;
+        padding: 9px 11px;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 55px 8%;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    .hero-copy p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-note {
+        font-size: 11px;
+    }
+
+    .hero-art {
+        width: 85%;
+        max-width: 340px;
+    }
+
+    .hero-art .s1 {
+        left: -7%;
+    }
+
+    .hero-art .s2 {
+        right: -8%;
+    }
+}
+
+/* Hero slideshow */
+.hero-photo {
+    overflow: hidden;
+}
+
+.hero-photo img {
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.hero-photo img.fade-out {
+    opacity: 0;
+}
+
+
+/* =========================================
+   MIRABELLE - CYBER ANGEL HERO UPGRADE
+========================================= */
+
+/* HERO BACKGROUND */
+.hero {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 112, 201, .16),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(140, 245, 255, .14),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #291744,
+            #382052,
+            #291744
+        );
+
+    border-color: #ff80d0;
+
+    box-shadow:
+        0 0 0 3px #fff,
+        0 0 12px #ff64d5,
+        0 0 28px rgba(255, 100, 213, .4),
+        inset 0 0 35px rgba(140, 245, 255, .08);
+}
+
+/* PIXEL BACKGROUND */
+.hero::before {
+    inset: 18px;
+    z-index: 0;
+
+    border: 2px solid #ff80d0;
+    border-radius: 15px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 155, 217, .2) 1.5px,
+            transparent 2px
+        );
+
+    background-size: 28px 28px;
+
+    box-shadow:
+        0 0 8px #ff70ce,
+        inset 0 0 15px rgba(255, 128, 208, .12);
+
+    animation: hero-frame-glow 3s ease-in-out infinite alternate;
+}
+
+/* DECORATIVE STARS */
+.hero::after {
+    content: "✦　✧　⋆　✦　⋆　✧　✦";
+
+    top: 35px;
+    right: 7%;
+    z-index: 1;
+
+    color: #fff36b;
+    font-size: 23px;
+    letter-spacing: 8px;
+
+    opacity: .8;
+    text-shadow:
+        0 0 8px #fff36b,
+        0 0 18px #ff80d0;
+
+    animation: hero-star-blink 2s steps(2) infinite;
+}
+
+/* HERO CONTENT */
+.hero-copy {
+    z-index: 2;
+}
+
+/* EYEBROW */
+.hero-copy .eyebrow {
+    color: #8cf5ff;
+
+    background: #291744;
+    border: 2px dashed #ff80d0;
+
+    box-shadow:
+        3px 3px 0 #a94c9d,
+        0 0 12px rgba(140, 245, 255, .25);
+
+    text-shadow:
+        0 0 5px #8cf5ff,
+        0 0 12px #8cf5ff;
+}
+
+/* MAIN HEADING */
+.hero-copy h1 {
+    color: #fff36b;
+
+    text-shadow:
+        3px 3px 0 #9b4baf,
+        0 0 10px rgba(255, 243, 107, .3),
+        0 0 25px rgba(255, 128, 208, .2);
+}
+
+.hero-copy h1 em {
+    color: #ff9bd9;
+
+    text-shadow:
+        2px 2px 0 #8b3d9e,
+        0 0 10px #ff80d0,
+        0 0 22px rgba(255, 128, 208, .5);
+}
+
+/* DESCRIPTION */
+.hero-copy p {
+    color: #eee0ff;
+    text-shadow: 0 0 8px rgba(140, 245, 255, .12);
+}
+
+/* BUTTON */
+.hero-copy .primary {
+    color: #291744;
+
+    background: linear-gradient(
+        90deg,
+        #fff36b,
+        #ff9bd9,
+        #8cf5ff
+    );
+
+    border: 2px solid white;
+
+    box-shadow:
+        4px 4px 0 #9b4baf,
+        0 0 12px #ff80d0,
+        0 0 25px rgba(255, 128, 208, .35);
+}
+
+.hero-copy .primary:hover {
+    color: #291744;
+    background: linear-gradient(
+        90deg,
+        #8cf5ff,
+        #fff36b,
+        #ff9bd9
+    );
+
+    box-shadow:
+        1px 1px 0 #9b4baf,
+        0 0 18px #8cf5ff;
+}
+
+/* NOTE */
+.hero-note {
+    color: #8cf5ff;
+
+    text-shadow:
+        0 0 5px #8cf5ff,
+        0 0 12px #8cf5ff;
+}
+
+/* =========================================
+   HERO ART
+========================================= */
+
+.hero-art {
+    z-index: 2;
+}
+
+/* NEON CIRCLE */
+.hero-art .sun {
+    background: linear-gradient(
+        135deg,
+        #ff70c9,
+        #c96cff,
+        #8cf5ff
+    );
+
+    border: 3px solid #fff36b;
+
+    box-shadow:
+        0 0 0 8px rgba(255, 112, 201, .15),
+        0 0 20px #ff70c9,
+        0 0 40px rgba(140, 245, 255, .3),
+        12px 12px 0 #7654b7;
+
+    animation: hero-sun-pulse 4s ease-in-out infinite alternate;
+}
+
+/* PHOTO FRAME */
+.hero-photo {
+    border: 4px solid #8cf5ff;
+
+    box-shadow:
+        0 0 10px #8cf5ff,
+        0 0 22px rgba(140, 245, 255, .45),
+        7px 7px 0 #9c55b5,
+        0 0 35px rgba(255, 128, 208, .2);
+}
+
+/* IMAGE */
+.hero-photo img {
+    filter: saturate(1.08) contrast(1.03);
+}
+
+/* STICKERS */
+.hero-art .sticker {
+    background: #291744;
+    border: 2px dashed #8cf5ff;
+
+    color: #fff36b;
+
+    box-shadow:
+        3px 3px 0 #e65bb5,
+        0 0 10px rgba(117, 234, 255, .35),
+        0 0 18px rgba(255, 128, 208, .2);
+
+    animation: hero-sticker-float 3s ease-in-out infinite;
+}
+
+.hero-art .s2 {
+    color: #8cf5ff;
+    border-color: #ff75d8;
+    animation-delay: 1s;
+}
+
+/* SPARKLES */
+.hero-art .sparkle {
+    text-shadow:
+        0 0 8px #fff,
+        0 0 15px #ff75d8,
+        0 0 25px #8cf5ff;
+
+    animation: hero-sparkle 1.5s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   HERO ANIMATIONS
+========================================= */
+
+@keyframes hero-frame-glow {
+    from {
+        filter: brightness(.85);
+    }
+
+    to {
+        filter: brightness(1.35);
+    }
+}
+
+@keyframes hero-star-blink {
+    0%, 100% {
+        opacity: .9;
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: .45;
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes hero-sun-pulse {
+    from {
+        transform: scale(.97) rotate(-3deg);
+        filter: brightness(.95);
+    }
+
+    to {
+        transform: scale(1.03) rotate(3deg);
+        filter: brightness(1.15);
+    }
+}
+
+@keyframes hero-sticker-float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+@keyframes hero-sparkle {
+    from {
+        opacity: .6;
+        transform: scale(.85) rotate(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15) rotate(10deg);
+    }
+}
+
+/* =========================================
+   MOBILE ADJUSTMENT
+========================================= */
+
+@media (max-width: 650px) {
+    .hero::before {
+        inset: 10px;
+    }
+
+    .hero::after {
+        font-size: 15px;
+        right: 5%;
+        top: 15px;
+    }
+
+    .hero-copy .eyebrow {
+        font-size: 11px;
+    }
+
+    .hero-art .sticker {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .hero,
+    .hero *,
+    .hero::before,
+    .hero::after {
+        animation: none !important;
+    }
+}
+

@@ -1,0 +1,162 @@
+/* =====================================
+   MIRABELLE - Y2K MUSIC PLAYER
+===================================== */
+
+.music-player {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 100002;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f7,
+        #fce2ef,
+        #eee4ff
+    );
+
+    border: 2px solid #f3bad5;
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 0 #e5b0cc,
+        0 6px 15px rgba(220,130,175,.2);
+
+    color: #bd6590;
+    font-family: inherit;
+}
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.music-note {
+    font-size: 25px;
+    animation: music-note 1s ease-in-out infinite alternate;
+}
+
+@keyframes music-note {
+    from { transform: rotate(-12deg); }
+    to { transform: rotate(12deg); }
+}
+
+.music-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.music-details strong {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.music-details span {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.music-player button {
+    width: 30px;
+    height: 30px;
+
+    border: 1px solid #efb4d0;
+    border-radius: 50%;
+
+    background: #fff8fc;
+    color: #c76d9a;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.music-player button:hover {
+    transform: scale(1.12);
+    background: #ffe1ef;
+}
+
+
+#background-music {
+    display: none;
+}
+
+
+@media(max-width:768px) {
+    .music-player {
+        left: 12px;
+        bottom: 14px;
+        padding: 8px 10px;
+        gap: 7px;
+    }
+
+    .music-details span {
+        max-width: 105px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+
+/* =====================================
+   MIRABELLE - VOLUME CONTROL
+===================================== */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #c76d9a;
+    font-size: 15px;
+}
+
+#music-volume {
+    width: 75px;
+    height: 5px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(
+        to right,
+        #e88fba 0%,
+        #e88fba 70%,
+        #f5cfe1 70%,
+        #f5cfe1 100%
+    );
+}
+
+#music-volume::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #dc91b6;
+    box-shadow: 0 0 5px #f4b9d5;
+}
+
+#music-volume::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #dc91b6;
+    box-shadow: 0 0 5px #f4b9d5;
+}
+
+@media(max-width:768px) {
+    #music-volume {
+        width: 55px;
+    }
+}

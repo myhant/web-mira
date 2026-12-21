@@ -1,0 +1,616 @@
+
+/* =========================================
+   MIRABELLE - Y2K PIXEL MAGIC
+   CYBER ANGEL x TOPBAR RAINBOW EDITION
+========================================= */
+
+/* =========================================
+   MAIN FONT
+========================================= */
+
+.announcement,
+.announcement * {
+    font-family: 'MiraFont', sans-serif !important;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN FRAME
+========================================= */
+
+.announcement {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    margin: 25px auto;
+    padding: 20px 25px 30px;
+
+    background-color: #291744;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 155, 217, .15) 1.5px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle,
+            rgba(140, 245, 255, .12) 1.5px,
+            transparent 2px
+        );
+
+    background-size: 28px 28px, 42px 42px;
+    background-position: 0 0, 14px 14px;
+
+    border: 3px solid #291744;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 0 3px #fff,
+        0 0 8px rgba(255, 100, 213, .65),
+        0 0 20px rgba(255, 100, 213, .3);
+
+    animation: cyber-frame 3s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   INNER NEON FRAME
+========================================= */
+
+.announcement::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 3px solid #ff80d0;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 5px #ff70ce,
+        0 0 12px rgba(255, 112, 206, .55),
+        inset 0 0 8px rgba(255, 128, 208, .12);
+
+    pointer-events: none;
+    z-index: 1;
+
+    animation: neon-border 2.5s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   CRT SCANLINES
+========================================= */
+
+.announcement::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(160, 130, 255, .045) 4px,
+        transparent 5px
+    );
+
+    opacity: .55;
+    animation: scan-move 8s linear infinite;
+}
+
+/* =========================================
+   TOP DECORATION
+========================================= */
+
+.magic-top {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+    padding: 10px 20px;
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.magic-stars {
+    display: inline-block;
+
+    color: #fff36b;
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 5px #fff36b,
+        0 0 12px #fff36b,
+        0 0 20px rgba(255, 128, 208, .5);
+
+    animation: star-blink 1.5s steps(2) infinite;
+}
+
+.magic-year {
+    color: #8cf5ff;
+
+    text-shadow:
+        0 0 5px #8cf5ff,
+        0 0 12px #8cf5ff,
+        0 0 22px rgba(201, 160, 255, .6);
+
+    animation: digital-blink 2.5s infinite;
+}
+
+/* =========================================
+   MAIN TITLE FRAME - OCEAN GLASS
+========================================= */
+
+.magic-title {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 110px;
+    padding: 22px 85px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(100, 190, 220, .25),
+            rgba(130, 145, 210, .23),
+            rgba(165, 125, 205, .25),
+            rgba(100, 190, 220, .25)
+        );
+
+    background-size: 300% 300%;
+
+    border: 2px solid rgba(140, 245, 255, .8);
+    border-radius: 9px;
+
+    outline: 1px solid rgba(220, 250, 255, .25);
+    outline-offset: 4px;
+
+    box-shadow:
+        0 0 6px rgba(140, 245, 255, .35),
+        0 0 14px rgba(140, 245, 255, .18),
+        inset 0 0 20px rgba(140, 245, 255, .1);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    font-size: 27px;
+    font-weight: 900;
+    text-align: center;
+
+    animation:
+        ocean-flow 12s ease infinite,
+        ocean-glow 4s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   TITLE TEXT - EXACT TOPBAR RAINBOW
+========================================= */
+
+.magic-title span {
+    position: relative;
+    z-index: 2;
+
+    display: inline-block;
+    padding: 15px 35px;
+
+    font-family: 'MiraFont', sans-serif !important;
+    font-size: inherit;
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #fff36b,
+        #ff9bd9,
+        #8cf5ff,
+        #c9a0ff,
+        #fff36b
+    );
+
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: none;
+
+    animation:
+        topbar-rainbow 4s linear infinite,
+        mira-electric 4s infinite;
+
+    transform-origin: center;
+}
+
+/* =========================================
+   ANGEL WINGS
+========================================= */
+
+.angel-wing {
+    position: absolute;
+    z-index: 3;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-family:
+        "Segoe UI Emoji",
+        "Apple Color Emoji",
+        sans-serif !important;
+
+    font-size: 48px;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 4px rgba(255,255,255,.8))
+        drop-shadow(0 0 9px rgba(255,128,208,.6))
+        drop-shadow(0 0 13px rgba(140,245,255,.4));
+
+    animation: angel-glow 2.5s ease-in-out infinite alternate;
+}
+
+.wing-left {
+    left: 20px;
+    transform: translateY(-50%) rotate(-20deg);
+}
+
+.wing-right {
+    right: 20px;
+    transform: translateY(-50%) scaleX(-1) rotate(-20deg);
+    animation-delay: .7s;
+}
+
+/* =========================================
+   TITLE DECORATIONS
+========================================= */
+
+.magic-title::before {
+    content: "𝄞♪⋆♫˙⟡♬ ݁݁⋆.˚";
+
+    position: absolute;
+    top: 6px;
+    left: 18px;
+
+    color: #fff36b;
+    font-size: 16px;
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 5px #fff36b,
+        0 0 10px rgba(255,128,208,.4);
+
+    animation: twinkle 2s infinite alternate;
+}
+
+.magic-title::after {
+    content: "♩¨̮(ง ˙˘˙ )ว♩¨̮";
+
+    position: absolute;
+    bottom: 12px;
+    right: 10px;
+
+    color: #8cf5ff;
+    font-size: 13px;
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 5px #8cf5ff,
+        0 0 12px rgba(201,160,255,.5);
+
+    animation: twinkle 2s infinite alternate;
+}
+
+/* =========================================
+   BOTTOM DECORATION
+========================================= */
+
+.magic-bottom {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 20px 5px;
+
+    color: #8cf5ff;
+    font-size: 19px;
+    font-weight: 800;
+
+    text-shadow:
+        0 0 5px #8cf5ff,
+        0 0 12px rgba(140,245,255,.65),
+        0 0 20px rgba(201,160,255,.3);
+}
+
+.sparkles {
+    display: inline-block;
+
+    color: #fff36b;
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 5px #fff36b,
+        0 0 12px #fff36b,
+        0 0 20px rgba(255,128,208,.4);
+
+    animation: star-blink .8s steps(2) infinite;
+}
+
+/* =========================================
+   PIXEL DECORATIONS
+========================================= */
+
+.magic-top::before {
+    content: "▪ ▫ ▪";
+
+    position: absolute;
+    left: 0;
+    top: -12px;
+
+    color: #ff9bd9;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.magic-bottom::before {
+    content: "▪ ▫ ▪";
+
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+
+    color: #8cf5ff;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes topbar-rainbow {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+@keyframes mira-electric {
+    0%, 88%, 100% {
+        transform: translate(0,0) skewX(0);
+        filter: brightness(1);
+    }
+
+    89% {
+        transform: translate(-2px,1px) skewX(-2deg);
+        filter: brightness(1.5);
+        text-shadow:
+            2px 0 #8cf5ff,
+            -2px 0 #ff9bd9;
+    }
+
+    90% {
+        transform: translate(2px,-1px) skewX(2deg);
+        filter: brightness(1.6);
+    }
+
+    91% {
+        transform: translate(-1px,0);
+    }
+
+    93% {
+        transform: translate(0,0);
+        filter: brightness(1);
+    }
+}
+
+@keyframes cyber-frame {
+    from {
+        box-shadow:
+            0 0 0 3px #fff,
+            0 0 8px rgba(255,100,213,.5),
+            0 0 18px rgba(255,100,213,.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 0 3px #fff,
+            0 0 13px rgba(140,245,255,.55),
+            0 0 25px rgba(166,108,255,.4);
+    }
+}
+
+@keyframes neon-border {
+    from {
+        opacity: .75;
+        filter: brightness(.9);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.35);
+    }
+}
+
+@keyframes angel-glow {
+    from {
+        filter:
+            drop-shadow(0 0 3px white)
+            drop-shadow(0 0 7px #ff9bd9);
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 5px white)
+            drop-shadow(0 0 12px #8cf5ff);
+    }
+}
+
+@keyframes ocean-flow {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes ocean-glow {
+    from {
+        box-shadow:
+            0 0 5px rgba(100,220,245,.2),
+            0 0 12px rgba(100,190,255,.1),
+            inset 0 0 14px rgba(190,245,255,.08);
+    }
+
+    to {
+        box-shadow:
+            0 0 8px rgba(100,220,245,.4),
+            0 0 17px rgba(140,200,255,.2),
+            inset 0 0 19px rgba(190,245,255,.14);
+    }
+}
+
+@keyframes digital-blink {
+    0%, 90%, 100% {
+        opacity: 1;
+    }
+
+    92%, 96% {
+        opacity: .5;
+    }
+}
+
+@keyframes star-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .4;
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .65;
+        filter: brightness(.9);
+        transform: scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.3);
+        transform: scale(1.04);
+    }
+}
+
+@keyframes scan-move {
+    from {
+        background-position-y: 0;
+    }
+
+    to {
+        background-position-y: 100px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .announcement {
+        margin: 18px auto;
+        padding: 18px 15px 20px;
+    }
+
+    .announcement::before {
+        inset: 8px;
+        border-width: 2px;
+    }
+
+    .magic-top {
+        margin-bottom: 12px;
+        padding: 8px 10px;
+        font-size: 15px;
+    }
+
+    .magic-title {
+        min-height: 75px;
+        padding: 18px 38px;
+        font-size: clamp(11px, 3.2vw, 18px);
+    }
+
+    .magic-title::before {
+        top: 5px;
+        left: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .magic-title::after {
+        right: 8px;
+        bottom: 5px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .magic-title span {
+        padding: 12px 15px;
+        font-size: clamp(12px, 3.2vw, 17px);
+        letter-spacing: 2px;
+        white-space: normal;
+    }
+
+    .magic-bottom {
+        padding: 12px 10px 3px;
+        font-size: 14px;
+    }
+
+    .angel-wing {
+        font-size: 24px;
+    }
+
+    .wing-left {
+        left: 5px;
+    }
+
+    .wing-right {
+        right: 5px;
+    }
+}
+
+/* =========================================
+   REDUCE MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .announcement,
+    .announcement *,
+    .announcement::before,
+    .announcement::after {
+        animation: none !important;
+    }
+}

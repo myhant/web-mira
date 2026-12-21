@@ -1,0 +1,334 @@
+
+@font-face {
+    font-family: 'MiraFont';
+    src: url('../fonts/font%20chinh.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =================================
+   MIRABELLE - CYBER Y2K TOPBAR
+================================= */
+
+.topbar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    margin: 20px auto;
+    padding: 12px 15px;
+
+    background-color: #291744;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 155, 217, .15) 1.5px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle,
+            rgba(140, 245, 255, .12) 1.5px,
+            transparent 2px
+        );
+
+    background-size: 28px 28px, 42px 42px;
+    background-position: 0 0, 14px 14px;
+
+    border: 3px solid #291744;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 0 3px #fff,
+        0 0 10px #ff64d5,
+        0 0 22px rgba(255, 100, 213, .5);
+
+    animation: topbar-glow 3s ease-in-out infinite alternate;
+}
+
+/* =================================
+   NEON INNER FRAME
+================================= */
+
+.topbar::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+
+    border: 2px solid #ff80d0;
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 6px #ff70ce,
+        0 0 12px #ff70ce,
+        inset 0 0 8px rgba(255, 128, 208, .15);
+
+    pointer-events: none;
+    z-index: 0;
+
+    animation: topbar-border 2s ease-in-out infinite alternate;
+}
+
+/* =================================
+   SCANLINE EFFECT
+================================= */
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(160, 130, 255, .045) 4px,
+        transparent 5px
+    );
+
+    opacity: .6;
+    animation: topbar-scan 8s linear infinite;
+}
+
+/* =================================
+   MENU
+================================= */
+
+.topbar nav {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    gap: 20px;
+
+    padding: 8px 35px;
+    text-align: center;
+}
+
+/* PIXEL DECOR LEFT */
+
+.topbar nav::before {
+    content: "✦ ▪ ▫ ⋆";
+
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #fff36b;
+    font-size: 13px;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 5px #fff36b,
+        0 0 12px #ff80d0;
+
+    pointer-events: none;
+}
+
+/* PIXEL DECOR RIGHT */
+
+.topbar nav::after {
+    content: "⋆ ▫ ▪ ✦";
+
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #8cf5ff;
+    font-size: 13px;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 5px #8cf5ff,
+        0 0 12px #c9a0ff;
+
+    pointer-events: none;
+}
+
+/* =================================
+   MENU LINKS - RAINBOW
+================================= */
+
+.topbar nav a {
+    position: relative;
+    z-index: 2;
+
+    display: inline-block;
+    padding: 10px 16px;
+
+    font-family: 'MiraFont', sans-serif !important;
+    font-size: 17px;
+    font-weight: 900;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: linear-gradient(
+        90deg,
+        #fff36b,
+        #ff9bd9,
+        #8cf5ff,
+        #c9a0ff,
+        #fff36b
+    );
+
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: topbar-rainbow 4s linear infinite;
+
+    transition:
+        transform .25s ease,
+        filter .25s ease;
+}
+
+/* UNDERLINE NEON */
+
+.topbar nav a::after {
+    content: "";
+    position: absolute;
+
+    left: 50%;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #fff36b,
+        #ff80d0,
+        #8cf5ff
+    );
+
+    box-shadow: 0 0 8px #ff80d0;
+
+    transform: translateX(-50%);
+    transition: width .3s ease;
+}
+
+.topbar nav a:hover {
+    transform: translateY(-4px) scale(1.08);
+
+    filter:
+        brightness(1.4)
+        drop-shadow(0 0 5px #ff80d0);
+}
+
+.topbar nav a:hover::after {
+    width: 75%;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes topbar-rainbow {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+@keyframes topbar-glow {
+    from {
+        box-shadow:
+            0 0 0 3px #fff,
+            0 0 8px #ff64d5,
+            0 0 18px rgba(255, 100, 213, .35);
+    }
+
+    to {
+        box-shadow:
+            0 0 0 3px #fff,
+            0 0 13px #8cf5ff,
+            0 0 25px rgba(166, 108, 255, .5);
+    }
+}
+
+@keyframes topbar-border {
+    from {
+        filter: brightness(.9);
+    }
+
+    to {
+        filter: brightness(1.4);
+    }
+}
+
+@keyframes topbar-scan {
+    from {
+        background-position-y: 0;
+    }
+
+    to {
+        background-position-y: 100px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 10px;
+    }
+
+    .topbar nav {
+        gap: 5px;
+        padding: 8px 10px;
+    }
+
+    .topbar nav::before,
+    .topbar nav::after {
+        display: none;
+    }
+
+    .topbar nav a {
+        font-size: 13px;
+        padding: 8px;
+    }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar,
+    .topbar::before,
+    .topbar::after,
+    .topbar nav a {
+        animation: none !important;
+    }
+}
+
+/* =====================================
+   TOPBAR - STICKY NAVIGATION
+===================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+}

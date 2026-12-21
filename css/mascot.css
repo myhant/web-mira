@@ -1,0 +1,337 @@
+
+/* =====================================
+   MIRABELLE - WANDERING MASCOTS
+===================================== */
+
+.mascot-world {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.mascot {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 140px;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    animation: none !important;
+    will-change: transform;
+}
+
+.mascot img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+
+    animation: mascot-hop 1.5s ease-in-out infinite;
+}
+
+@keyframes mascot-hop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* BONG BÓNG THOẠI */
+.mascot span {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%) scale(.5);
+
+    width: max-content;
+    max-width: 220px;
+    box-sizing: border-box;
+
+    background: #fff0f7;
+    color: #d76d9b;
+    border: 2px solid #f5c4da;
+    border-radius: 20px;
+    padding: 7px 13px;
+
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    line-height: 1.4;
+
+    box-shadow: 3px 3px 0 #e9b5d0;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .25s ease;
+}
+
+.mascot.talking span {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
+
+/* KÉO THẢ */
+.mascot.dragging {
+    cursor: grabbing;
+    z-index: 100000;
+}
+
+.mascot.dragging img {
+    animation: none;
+    transform: scale(1.12) rotate(-8deg);
+}
+
+.mascot:not(.dragging):hover img {
+    filter: drop-shadow(0 5px 8px #f4b9d5);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .mascot {
+        width: 78px;
+    }
+
+    .mascot span {
+        font-size: 10px;
+        padding: 5px 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot img {
+        animation: none;
+    }
+}
+
+/* =====================================
+   MIRABELLE - MASCOT INTERACTIONS
+===================================== */
+
+/* Hiệu ứng khi click */
+.mascot.pop img {
+    animation: mascot-pop .4s ease !important;
+}
+
+@keyframes mascot-pop {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.3) rotate(-12deg); }
+    65%  { transform: scale(.9) rotate(10deg); }
+    100% { transform: scale(1); }
+}
+
+/* Khi bị kéo */
+.mascot.dragging img {
+    animation: mascot-drag .35s ease-in-out infinite alternate !important;
+}
+
+@keyframes mascot-drag {
+    from { transform: rotate(-9deg) scale(1.08); }
+    to   { transform: rotate(9deg) scale(1.15); }
+}
+
+/* Khi đuổi bắt */
+.mascot.chasing img {
+    animation: mascot-run .3s ease-in-out infinite alternate !important;
+}
+
+@keyframes mascot-run {
+    from { transform: translateY(0) rotate(-7deg); }
+    to   { transform: translateY(-7px) rotate(7deg); }
+}
+
+/* Hạt hiệu ứng */
+.mascot-particle {
+    position: absolute;
+    z-index: 100001;
+    pointer-events: none;
+    user-select: none;
+
+    font-size: 22px;
+    line-height: 1;
+
+    animation: particle-fly 1s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes particle-fly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(.4) rotate(0deg);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translate(var(--move-x), var(--move-y))
+                   scale(1.3) rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(
+            calc(var(--move-x) * 1.8),
+            calc(var(--move-y) * 1.8)
+        ) scale(.5) rotate(240deg);
+    }
+}
+
+/* Bong bóng thoại */
+.mascot span {
+    z-index: 10;
+}
+
+/* Hiệu ứng lấp lánh khi đuổi nhau */
+.mascot.chasing::after {
+    content: "✦";
+    position: absolute;
+    top: 0;
+    right: -12px;
+    color: #f6a8cf;
+    font-size: 20px;
+    animation: chase-sparkle .5s ease-in-out infinite alternate;
+}
+
+@keyframes chase-sparkle {
+    from { opacity: .3; transform: scale(.7) rotate(0); }
+    to   { opacity: 1; transform: scale(1.3) rotate(35deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-particle,
+    .mascot.pop img,
+    .mascot.dragging img,
+    .mascot.chasing img,
+    .mascot.chasing::after {
+        animation: none !important;
+    }
+}
+
+.mascot {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mascot:focus-visible {
+    filter: drop-shadow(0 0 8px #f3a9d0);
+}
+
+.mascot img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.mascot-world .mascot-one,
+.mascot-world .mascot-two {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    animation: none !important;
+}
+
+/* =====================================
+   MIRABELLE - MASCOT TOGGLE
+===================================== */
+
+.mascot-toggle {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 100002;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    border: 2px solid #f4b8d3;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f7,
+        #fce1ef,
+        #eee3ff
+    );
+
+    color: #bd6590;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+
+    box-shadow:
+        0 4px 0 #e6b1cb,
+        0 6px 15px rgba(220, 130, 175, .2);
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.mascot-toggle:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 7px 0 #e6b1cb,
+        0 10px 20px rgba(220, 130, 175, .25);
+}
+
+.mascot-toggle:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #e6b1cb;
+}
+
+.toggle-icon {
+    font-size: 18px;
+}
+
+.toggle-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8bd9a8;
+    box-shadow: 0 0 7px #8bd9a8;
+}
+
+/* OFF */
+.mascot-toggle.is-off {
+    background: #f1edf1;
+    color: #999;
+    border-color: #d8cfd8;
+    box-shadow: 0 4px 0 #d5cbd5;
+}
+
+.mascot-toggle.is-off .toggle-status {
+    background: #aaa;
+    box-shadow: none;
+}
+
+/* Ẩn mascot */
+.mascot-world.mascots-disabled {
+    display: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .mascot-toggle {
+        right: 12px;
+        bottom: 14px;
+        padding: 9px 13px;
+        font-size: 10px;
+    }
+}

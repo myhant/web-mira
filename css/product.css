@@ -1,0 +1,107 @@
+@font-face {
+    font-family: 'MiraFont';
+    src: url('../fonts/font%20chinh.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==============================
+   MIRABELLE - PRODUCT SECTION
+============================== */
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+.product-card {
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* PRODUCT IMAGE */
+.product-image {
+    width: 100%;
+    height: 225px;
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--pink2);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* PRODUCT INFO */
+.product-info {
+    min-width: 0;
+    padding: 12px 5px 5px;
+}
+
+.product-info h3 {
+    overflow-wrap: anywhere;
+}
+
+/* PRODUCT BOTTOM */
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* SEARCH */
+#search {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* EMPTY MESSAGE */
+.empty {
+    text-align: center;
+    padding: 40px;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 650px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 170px;
+    }
+
+    .product-bottom {
+        align-items: flex-start;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+}
